@@ -274,12 +274,12 @@ function score(){
   ['מומנטום',mom,'#2fa3d6',`RSI ${rsi.toFixed(0)}${rsi>70?' · חם מדי':rsi<35?' · חלש':''}`],
   ['נפח',vol,'#a259dc',`${(vr*100).toFixed(0)}% מהנפח בימי עלייה`],
   ['סיכוי',odd,'#f08c00',`${pu.toFixed(0)}% לעלות לתקרה קודם`]];
- $('scN').textContent=tot;$('scN').style.color=lvl[1];$('scL').textContent=`${LV.sym} ${lvl[0]} עכשיו`;
+ $('scN').textContent=tot;$('scN').style.color=lvl[1];$('score').style.setProperty('--sc',lvl[1]);$('scL').textContent=`${LV.sym} ${lvl[0]} עכשיו`;
  $('scR').setAttribute('aria-label',`ציון ${tot} מתוך 100. `+F.map(f=>`${f[0]} ${f[1]} מתוך 25`).join(', '));
  const R=[46,36,26,16],W=8.5;
  $('scR').innerHTML=`<svg viewBox="0 0 108 108">${F.map((f,i)=>{const r=R[i],c=2*Math.PI*r;return `<circle cx="54" cy="54" r="${r}" fill="none" stroke="${f[2]}" stroke-opacity=".2" stroke-width="${W}"/><circle class="sr${i}" cx="54" cy="54" r="${r}" fill="none" stroke="${f[2]}" stroke-width="${W}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.max(.02,f[1]/25))}" transform="rotate(-90 54 54)"/>`}).join('')}</svg>`;
  if(!RM)F.forEach((f,i)=>{const c=2*Math.PI*R[i];$('scR').querySelector('.sr'+i).animate([{strokeDashoffset:c},{strokeDashoffset:c*(1-Math.max(.02,f[1]/25))}],{duration:1100,delay:i*90,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})});
- $('scList').innerHTML=F.map(f=>`<li><i style="background:${f[2]}"></i><b>${f[0]}</b><span class="num">${f[1]}/25</span><em>${esc(f[3])}</em></li>`).join('');
+ $('scList').innerHTML=F.map(f=>`<li style="--c:${f[2]};--p:${(f[1]/25).toFixed(3)}"><i style="background:${f[2]}"></i><b>${f[0]}</b><span class="num">${f[1]}/25</span><s class="bar" aria-hidden="true"></s><em>${esc(f[3])}</em></li>`).join('');
 }
 function probs(){
  const m=S.mc,br=S.base_rate,ba=S.base_all,an=S.analogs;
@@ -595,8 +595,15 @@ if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 calcInit();
 const first=norm(location.hash.slice(1))||store.get('last','HOOD');
 lib().then(()=>{run('כפתורים',bind);if(D)run('גרף',build)}).catch(()=>{$('status').textContent='ספריית הגרף לא נטענה (בעיית רשת). כל שאר העמוד עובד. נסה לרענן.'});
-load(SNAP[first]||LOCAL?first:'HOOD').then(()=>{dkBox()});
+load(SNAP[first]||LOCAL||API?first:'HOOD').then(()=>{dkBox()});
 addEventListener('hashchange',()=>{const h=norm(location.hash.slice(1));if(h&&h!==LV.sym)load(h)});
+$('shareBtn').addEventListener('click',async()=>{if(!LV||!LV.sym)return;const b=$('shareBtn');
+ const url=location.href.split('#')[0]+'#'+encodeURIComponent(LV.sym);
+ const text=`${LV.sym} · ${$('hPx').textContent} (${$('hCh').textContent})\nציון ${$('scN').textContent}/100 · ${$('scL').textContent}\n${$('hTitle').textContent}`;
+ const ok=()=>{b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1600)};
+ if(navigator.share){try{await navigator.share({title:LV.sym+' · מפת מבנים',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+'\n'+url);ok();status('הקישור הועתק')}catch(e){prompt('העתק את הקישור:',url)}});
+
 (async()=>{try{const u=window.claude&&window.claude.use;if(!u)return;const dk=await Promise.race([u('desktop'),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!dk)return;
  if(dk.fs&&dk.app){dk.app.dock.setIcon(icon()).catch(()=>{})}
  const st=dk.childProcess&&dk.permissions?await dk.permissions.state('full-access').catch(()=>'unavailable'):'unavailable';DK=dk;

@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>מפת מבנים למניות</title>
 <meta name="description" content="מפת מבנים טכנית למניות: מבנה שוק, אזורי תמיכה והתנגדות, הסתברויות וגודל פוזיציה.">
-<meta name="theme-color" content="#f5f5f7">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -18,7 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="./css/app.css?v=5cbcadc1">
+<link rel="stylesheet" href="./css/app.css?v=523d6d8f" media="not all and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="./css/app-dark.css?v=523d6d8f" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <header class="band" style="padding-bottom:6px">
@@ -27,6 +29,7 @@
    <label class="srch"><svg class="mg" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.2 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="tkIn" list="tkList" aria-label="טיקר של מניה" placeholder="חיפוש מניה" value="HOOD" maxlength="15" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label>
    <button type="submit" id="tkGo">נתח</button>
    <button type="button" id="libBtn" aria-label="ספריית מניות" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2.2"/><rect x="11" y="2" width="7" height="7" rx="2.2"/><rect x="2" y="11" width="7" height="7" rx="2.2"/><rect x="11" y="11" width="7" height="7" rx="2.2"/></svg></button>
+   <button type="button" id="shareBtn" aria-label="שיתוף המניה"><svg class="sh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3.5M7.8 7.4 12 3.2l4.2 4.2M8.5 10.5H7a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.5"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
    <button type="button" id="tkRef" aria-label="רענן נתונים">↻<span class="lbl"> נתונים עדכניים</span></button>
    <p class="note" id="tkSrc">טוען…</p>
   </form>
@@ -211,9 +214,13 @@
   <div class="fold" id="libGrid"></div>
  </div>
 </div>
-<script src="./data/logos.js?v=5cbcadc1"></script>
-<script src="./data/snapshot.js?v=5cbcadc1"></script>
-<script src="./js/engine.js?v=5cbcadc1"></script>
-<script src="./js/app.js?v=5cbcadc1"></script>
+<script src="./data/logos.js?v=523d6d8f"></script>
+<script src="./data/snapshot.js?v=523d6d8f"></script>
+<script src="./js/engine.js?v=523d6d8f"></script>
+<script>
+(function(){var m=matchMedia('(prefers-color-scheme: dark)'),s=document.createElement('script');
+s.src='./js/app'+(m.matches?'-dark':'')+'.js?v=523d6d8f';s.async=false;document.body.appendChild(s);
+var r=function(){location.reload()};m.addEventListener?m.addEventListener('change',r):m.addListener(r)})();
+</script>
 </body>
 </html>
