@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" id="cssL" href="./css/app.css?v=46760fe3" media="not all and (prefers-color-scheme: dark)">
-<link rel="stylesheet" id="cssD" href="./css/app-dark.css?v=46760fe3" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" id="cssL" href="./css/app.css?v=d2881c12" media="not all and (prefers-color-scheme: dark)">
+<link rel="stylesheet" id="cssD" href="./css/app-dark.css?v=d2881c12" media="(prefers-color-scheme: dark)">
 <script>
 (function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
 if(t!=='light'&&t!=='dark')return;var d=t==='dark',g=function(i){return document.getElementById(i)};
@@ -84,7 +84,7 @@ var c=document.querySelector('meta[name=color-scheme]');if(c)c.content='only '+t
     <div class="pbar" id="pb1"></div><div class="plab" id="pl1"></div>
     <h3 class="q" id="q2"></h3>
     <div class="pbar" id="pb2"></div><div class="plab" id="pl2"></div>
-    <h3 class="q">האם המניה תהיה גבוהה יותר בעוד חודש ובעוד 3 חודשים?</h3><p class="note">4 שיטות. כל אחת קצת שונה.</p>
+    <h3 class="q">האם המניה תהיה גבוהה יותר בעוד חודש ובעוד 3 חודשים?</h3><p class="note">המספר = בכמה פעמים מתוך 100 המניה הייתה גבוהה יותר. הקו המקווקו = 50, כמו הטלת מטבע. ירוק = מעל 55, אדום = מתחת ל-45.</p>
     <div class="meth" id="meth"></div>
    </div>
    <div>
@@ -226,13 +226,13 @@ var c=document.querySelector('meta[name=color-scheme]');if(c)c.content='only '+t
  </div>
 </div>
 <div class="stbar" id="stBar" role="region" aria-label="הסיפור של הגרף" hidden><button type="button" id="stPrev" aria-label="השלב הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="stBack"><small id="stN"></small><b id="stTitle"></b><span>↓ חזרה לרשימת השלבים</span></button><button type="button" id="stNext" aria-label="השלב הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="stClose" aria-label="סגירת הפס">✕</button></div>
-<script src="./data/logos.js?v=46760fe3"></script>
-<script src="./data/snapshot.js?v=46760fe3"></script>
-<script src="./js/engine.js?v=46760fe3"></script>
+<script src="./data/logos.js?v=d2881c12"></script>
+<script src="./data/snapshot.js?v=d2881c12"></script>
+<script src="./js/engine.js?v=d2881c12"></script>
 <script>
 (function(){var m=matchMedia('(prefers-color-scheme: dark)'),s=document.createElement('script');
 var t;try{t=localStorage.getItem('theme')}catch(e){}var dark=t==='dark'||(t!=='light'&&m.matches);
-s.src='./js/app'+(dark?'-dark':'')+'.js?v=46760fe3';s.async=false;document.body.appendChild(s);
+s.src='./js/app'+(dark?'-dark':'')+'.js?v=d2881c12';s.async=false;document.body.appendChild(s);
 var r=function(){var u;try{u=localStorage.getItem('theme')}catch(e){}if(u!=='light'&&u!=='dark')location.reload()};m.addEventListener?m.addEventListener('change',r):m.addListener(r)})();
 </script>
 </body>

@@ -115,7 +115,7 @@ function draw(){
   const zz=D.zones.filter(z=>z.n>=5);const ab=zz.filter(z=>z.lo>cl).sort((x,y)=>x.lo-y.lo).slice(0,3),be=zz.filter(z=>z.hi<cl).sort((x,y)=>y.hi-x.hi).slice(0,2),ins=zz.filter(z=>z.lo<=cl&&z.hi>=cl);
   ab.concat(be,ins).forEach(z=>{const r=z.lo>cl,s=z.hi<cl;const c=r?'255,92,92':s?'47,196,141':'184,245,208';
    const a=Math.min(.32,.07+z.n*.015);rect(z.first,null,z.lo,z.hi,`rgba(${c},${a})`,null);
-   const y=Y((z.lo+z.hi)/2);if(y!=null&&y>0&&y<ph){g.textAlign='left';lab(NARROW?`${f2(z.lo)}–${f2(z.hi)}`:`${f2(z.lo)}–${f2(z.hi)} · ${z.n} נגיעות${z.flip?' · flip':''}`,6,y,`rgb(${c})`)}})}
+   const y=Y((z.lo+z.hi)/2);if(y!=null&&y>0&&y<ph){g.textAlign='left';lab(NARROW?`\u2066${f2(z.lo)}–${f2(z.hi)}\u2069`:`\u2066${f2(z.lo)}–${f2(z.hi)}\u2069 · ${z.n} נגיעות${z.flip?' · flip':''}`,6,y,`rgb(${c})`)}})}
  // volume profile
  if(on.vp){const v=D.vp,mx=Math.max(...v.vol),bw=Math.min(160,pw*.22);
   v.vol.forEach((q,k)=>{const y1=Y(v.lo+v.step*(k+1)),y2=Y(v.lo+v.step*k);if(y1==null||y2==null)return;const w=q/mx*bw;
@@ -127,7 +127,7 @@ function draw(){
   const xa=X(fd.a.t),xb=X(fd.b.t),ya=Y(fd.a.p),yb=Y(fd.b.p);if(xa!=null&&xb!=null){g.strokeStyle='rgba(217,164,0,.35)';g.setLineDash([2,4]);g.beginPath();g.moveTo(xa,ya);g.lineTo(xb,yb);g.stroke();g.setLineDash([])}
   if(tf==='D'&&D.fib_up){const fu=D.fib_up,x1=X(fu.b.t);fu.lv.forEach(l=>{const y=Y(l.p);if(y==null||x1==null)return;g.strokeStyle='rgba(217,164,0,.9)';g.beginPath();g.moveTo(x1,y);g.lineTo(Math.min(pw,x1+260),y);g.stroke();lab(`${l.r} · ${f2(l.p)}`,Math.min(pw,x1+260)-2,y,C.fib,'right')})}}
  // gaps
- if(on.gaps)D.gaps.forEach(q=>{rect(q.t,null,q.lo,q.hi,'rgba(162,89,220,.16)','rgba(162,89,220,.5)');const x=X(q.t2),y=Y(q.hi);if(x!=null&&y!=null)lab(`gap ${f2(q.lo)}–${f2(q.hi)}`,x+6,y-10,'#a259dc')});
+ if(on.gaps)D.gaps.forEach(q=>{rect(q.t,null,q.lo,q.hi,'rgba(162,89,220,.16)','rgba(162,89,220,.5)');const x=X(q.t2),y=Y(q.hi);if(x!=null&&y!=null)lab(`gap \u2066${f2(q.lo)}–${f2(q.hi)}\u2069`,x+6,y-10,'#a259dc')});
  // trendlines
  if(on.tl){const ext=(a,b,c,w,txt,dash=[],end)=>{const xa=X(a.t),xb=X(b.t);if(xa==null||xb==null)return;const ya=Y(a.p),yb=Y(b.p);const s=(yb-ya)/(xb-xa);const xe=end==null?pw:Math.min(pw,X(end));
    g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(xa,ya);g.lineTo(xe,ya+s*(xe-xa));g.stroke();g.setLineDash([]);
@@ -140,7 +140,7 @@ function draw(){
    const r=D.dbl&&D.dbl.b;if(r){const x=X(r.t),y=Y(r.p);if(x!=null){g.strokeStyle=C.up;g.beginPath();g.arc(x,y,9,0,7);g.stroke();lab('ריטסט + HL',x,y+20,C.up,'center')}}}}
  // base + double bottom + measured move
  if(on.base){const b=D.base;rect(b.t,last,b.lo,b.hi,'rgba(47,163,214,.07)','rgba(47,163,214,.8)');
-  const xb=X(b.t),yt=Y(b.hi);if(xb!=null)lab(`בסיס ${f2(b.lo)}–${f2(b.hi)} · ${b.bars} ימים`,xb+2,yt-12,C.ac);
+  const xb=X(b.t),yt=Y(b.hi);if(xb!=null)lab(`בסיס \u2066${f2(b.lo)}–${f2(b.hi)}\u2069 · ${b.bars} ימים`,xb+2,yt-12,C.ac);
   if(D.dbl&&tf==='D'){const q=D.dbl,xa=X(q.a.t),xc=X(q.b.t),ya=Y(q.a.p),yc=Y(q.b.p);g.strokeStyle=C.ac;g.lineWidth=1.5;g.setLineDash([3,3]);g.beginPath();g.moveTo(xa,ya);g.lineTo((xa+xc)/2,Y(q.neck));g.lineTo(xc,yc);g.stroke();g.setLineDash([]);
    lab('Double bottom',(xa+xc)/2,Y((q.a.p+q.neck)/2),C.ac,'center')}
   const xl=X(last)??pw,yh=Y(b.hi),yt2=Y(D.mm);if(yt2!=null){g.strokeStyle=C.ac;g.lineWidth=1.5;g.setLineDash([6,4]);g.beginPath();g.moveTo(xl+14,yh);g.lineTo(xl+14,yt2);g.stroke();g.setLineDash([]);
@@ -174,7 +174,7 @@ let rvW=0;new ResizeObserver(()=>{const w=$('hViz').clientWidth;if(LV.cur&&Math.
 const SYM_I={'g': '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'm': '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M10 5.5v5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14.3" r="1.3" fill="#000"/></svg>', 'c': '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><circle cx="9.2" cy="9.2" r="3.6" fill="none" stroke="#fff" stroke-width="2"/><path d="M11.9 11.9l2.6 2.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'};
 function header(){
  const C0=D.bars.map(b=>b[4]),s50=Engine.smaArr(C0,50).at(-1),s200=Engine.smaArr(C0,200).at(-1),cl=LV.cur,drop=(LV.low/LV.top-1)*100;
- let h=`${LV.sym} בטווח ${f2(LV.low)}–${f2(LV.up)}`;
+ let h=`${LV.sym} בטווח \u2066${f2(LV.low)}–${f2(LV.up)}\u2069`;
  if(drop<-25&&D.top.t<D.base.t)h+=` אחרי ירידה של ${(-drop).toFixed(0)}%`;else if(cl>s50&&s50>s200)h+=' בתוך מגמה עולה';else if(cl<s50&&s50<s200)h+=' בתוך מגמה יורדת';
  $('hTitle').textContent=h;document.title=`${LV.sym} · מפת מבנים`;
  $('hLede').textContent=`בפשטות: ${LV.name} (${LV.sym}) נעה עכשיו בין ${f2(LV.low)} ל-${f2(LV.up)}. ${cl>s50?'היא מעל הממוצע של 50 הימים האחרונים, וזה סימן לכוח.':'היא מתחת לממוצע של 50 הימים האחרונים, כלומר עדיין אין כוח אמיתי.'} אישור לעלייה יגיע אם היא תיסגר מעל ${f2(LV.up)}.`;
@@ -202,7 +202,7 @@ function genSteps(){
  if(dns.length>=2)add(dns[0].t,dns[0].t,dns.at(-1).t,'ירידה מדרגה אחרי מדרגה',`${dns.slice(0,6).map(e=>Math.round(e.p)).join(', ')}: כל רצפה נשברה אחת אחרי השנייה, וכל עלייה קטנה נעצרה נמוך מהקודמת.`,C.dn);
  const drop=(bot.p/top.p-1)*100;
  if(bot.t>top.t&&drop<-8){const z=D.zones.find(z=>z.first<bot.t&&bot.p>=z.lo*.97&&bot.p<=z.hi*1.03);
-  add(bot.t,back(bot.t,8),fwd(bot.t,4),`התחתית: ${f2(bot.p)}`,`ירידה של ${(-drop).toFixed(0)}% מהשיא.`+(z?` המניה עצרה באזור שבו היא עצרה גם בעבר (${f2(z.lo)}–${f2(z.hi)}).`:''),C.up)}
+  add(bot.t,back(bot.t,8),fwd(bot.t,4),`התחתית: ${f2(bot.p)}`,`ירידה של ${(-drop).toFixed(0)}% מהשיא.`+(z?` המניה עצרה באזור שבו היא עצרה גם בעבר (\u2066${f2(z.lo)}–${f2(z.hi)}\u2069).`:''),C.up)}
  const upEv=D.events.find(e=>e.d>0&&e.t>bot.t&&bot.t>top.t);
  if(upEv)add(upEv.t,back(upEv.t,8),fwd(upEv.t,4),upEv.k==='CHoCH'?'סימן ראשון לעלייה':'שבירה למעלה',`המניה עלתה מעל השיא הקטן האחרון (${f2(upEv.p)}).`+(dns.length+(chDn?1:0)>=2?` אחרי ${dns.length+(chDn?1:0)} שבירות למטה, זו הפעם הראשונה שהיא שוברת למעלה.`:''),'#fff');
  const m=D.tl_main;if(m&&m.brk&&m.brk>top.t)add(m.brk,back(m.brk,6),fwd(m.brk,6),'יציאה מהקו היורד','המניה נסגרה מעל הקו שהוביל את הירידה. זה סימן שקצב הירידה נשבר.',C.tl);
@@ -214,9 +214,9 @@ function sides(){
  const B=D.bars,cl=B[B.length-1][4],prev=B[B.length-2][4],lo52=Math.min(...B.slice(-252).map(b=>b[3])),hi52=Math.max(...B.slice(-252).map(b=>b[2]));
  const pl=(cl-ENTRY)*QTY;
  const K=[[f2(cl),`סגירה ${fd(LV.date).slice(0,5)} · <span class="${cl>=prev?'pos':'neg'}">${cl>=prev?'+':''}${((cl/prev-1)*100).toFixed(2)}%</span>`],
-  QTY?[(pl>=0?'+$':'−$')+Math.abs(pl).toFixed(2),`הפוזיציה שלך · ${QTY} × ${f2(ENTRY)}`]:[String(SZ.shares||0),`מניות לפי כלל ה-1% · תיק $${Math.round(SZ.acct||0).toLocaleString('en')}`],
+  QTY?[(pl>=0?'+$':'−$')+Math.abs(pl).toFixed(2),`הפוזיציה שלך · ${QTY} × ${f2(ENTRY)}`]:[String(SZ.shares||0),`מניות בסיכון 1% מהתיק`],
   ['+'+((cl/lo52-1)*100).toFixed(1)+'%',`מהשפל השנתי ${f2(lo52)}`],['−'+((1-cl/hi52)*100).toFixed(1)+'%',`מהשיא השנתי ${f2(hi52)}`],
-  [f2(LV.up),'טריגר פריצה · '+(((LV.up/cl)-1)*100).toFixed(1)+'% מעל'],[f2(D.atr),'ATR יומי · סטופ ATR '+f2(SZ.stop||0)]];
+  [f2(LV.up),'מחיר פריצה · עוד '+(((LV.up/cl)-1)*100).toFixed(1)+'% למעלה'],[f2(D.atr),'תזוזה ביום רגיל ($) · סטופ מוצע '+f2(SZ.stop||0)]];
  $('kpis').innerHTML=K.map(([b,s])=>{const m=String(b).match(/^([^\d]*)([\d.]+)(.*)$/);return `<div class="kpi"><b${m?` data-n="${m[2]}" data-p="${esc(m[1])}" data-s="${esc(m[3])}"`:''}>${esc(b)}</b><span>${s}</span></div>`}).join('');
  if(!RM)$('kpis').querySelectorAll('[data-n]').forEach(e=>countUp(e,1000));
 
@@ -239,17 +239,17 @@ function sides(){
  pts.forEach(x=>{const c=cls.at(-1);if(c&&x.p<=c.lo*1.022){c.m.push(x);c.hi=x.p}else cls.push({lo:x.p,hi:x.p,m:[x]})});
  const top=cls.filter(c=>c.m.length>=2).map(c=>({p:c.m.reduce((s,x)=>s+x.p,0)/c.m.length,m:c.m})).concat([{p:cl,now:1,m:[]}]).sort((a,b)=>b.p-a.p);
  const mx=Math.max(...top.map(c=>new Set(c.m.map(x=>x.s.replace(/ .*/,''))).size||0));
- $('ladder').innerHTML=top.map(c=>{if(c.now)return `<div class="row now"><span class="p">${f2(c.p)}</span><div class="bar"><em>מחיר נוכחי</em></div><span class="pl">±$0</span></div>`;
+ $('ladder').innerHTML=top.map(c=>{if(c.now)return `<div class="row now"><span class="p">${f2(c.p)}</span><div class="bar"><em>מחיר נוכחי</em></div><span class="pl">${QTY?'±$0':'0%'}</span></div>`;
   const k=c.m.length,col=c.p>cl?C.dn:C.up;return `<div class="row" style="--i:${top.indexOf(c)}"><span class="p">${f2(c.p)}</span><div class="bar" title="${esc(c.m.map(x=>x.s+' '+f2(x.p)).join(' · '))}"><s style="--c:${col};width:${Math.min(100,k/Math.max(4,mx)*100)}%"></s><em>${k} · ${esc(c.m.map(x=>x.s).join(', '))}</em></div><span class="pl ${c.p>=ENTRY?'pos':'neg'}">${plTxt(c.p)}</span></div>`}).join('');
 
  // historical bases
  const R=D.ranges,up=R.filter(r=>r.brk==='up').length;$('histT').textContent=R.length?`בפעמים הקודמות שהמניה דשדשה: ${up} מתוך ${R.length} יצאו למעלה`:'אין דשדושים ארוכים קודמים להשוואה';
  const mm=Math.max(1,...R.map(r=>Math.abs(r.move)));
  $('hist').innerHTML=R.slice().reverse().map(r=>{const c=r.brk==='up'?C.up:r.brk==='down'?C.dn:C.mu,w=Math.abs(r.move)/mm*50;
-  return `<div class="hr" style="--i:${R.length-R.indexOf(r)}"><span class="d">${r.t.slice(0,7)} → ${r.t2.slice(0,7)}</span><div class="bar" title="${f2(r.lo)}–${f2(r.hi)}, ${r.len} ימים"><s style="background:${c};${r.move>=0?'left:50%':'right:50%'};width:${w}%"></s></div><b style="color:${c}">${r.move>0?'+':''}${r.move}%</b></div>`}).join('')+
-  `<p class="note">ירוק = המניה יצאה למעלה, והמספר הוא כמה היא עלתה. אדום = היא יצאה למטה, והמספר הוא כמה היא ירדה. הדשדוש של היום (${f2(LV.low)}–${f2(LV.up)}, ${D.base.bars} ימים) לא נכלל, כי הוא עוד לא נגמר.</p>`;
+  return `<div class="hr" style="--i:${R.length-R.indexOf(r)}"><span class="d">${r.t.slice(0,7)} → ${r.t2.slice(0,7)}</span><div class="bar" title="\u2066${f2(r.lo)}–${f2(r.hi)}\u2069, ${r.len} ימים"><s style="background:${c};${r.move>=0?'left:50%':'right:50%'};width:${w}%"></s></div><b style="color:${c}">${r.move>0?'+':''}${r.move}%</b></div>`}).join('')+
+  `<p class="note">ירוק = המניה יצאה למעלה, והמספר הוא כמה היא עלתה. אדום = היא יצאה למטה, והמספר הוא כמה היא ירדה. הדשדוש של היום (\u2066${f2(LV.low)}–${f2(LV.up)}\u2069, ${D.base.bars} ימים) לא נכלל, כי הוא עוד לא נגמר.</p>`;
 
- const C0=B.map(b=>b[4]),s20=Engine.smaArr(C0,20).at(-1),nb0=D.zones.filter(z=>z.hi<LV.low*.99).sort((a,b)=>b.hi-a.hi)[0],nb=nb0?`${f2(nb0.lo)}–${f2(nb0.hi)}`:f2(LV.low*.9);
+ const C0=B.map(b=>b[4]),s20=Engine.smaArr(C0,20).at(-1),nb0=D.zones.filter(z=>z.hi<LV.low*.99).sort((a,b)=>b.hi-a.hi)[0],nb=nb0?`\u2066${f2(nb0.lo)}–${f2(nb0.hi)}\u2069`:f2(LV.low*.9);
  const way=LV.levels.filter(l=>l.p>LV.up*1.005&&l.p<LV.tgt*.995).slice(0,2).map(l=>f2(l.p)),mid=+((LV.dn+LV.up)/2).toFixed(2),bc=S.rel.btc60.corr;
  const SC=[['עולה','pos',LV.tgt,[`המניה נסגרת מעל ${f2(LV.up)}, עדיף ביום עם הרבה מסחר`,way.length?`עצירות אפשריות בדרך: ${way.join(', ואחריה ')}`:'אין הרבה עצירות בדרך עד היעד',`היעד לפי הגרף: בערך ${f2(LV.tgt)}`,`אם היא חוזרת מתחת ל-${f2(LV.up*.97)}, התרחיש הזה נחלש`]],
   ['נשארת באמצע','acc',mid,[`עוד כמה שבועות בין ${f2(LV.dn)} ל-${f2(LV.up)}`,`ממוצע 20 יום (${f2(s20)}) יכול לעצור ירידות קטנות`,R.length?`בעבר של ${LV.sym}, ${up} מתוך ${R.length} דשדושים ארוכים יצאו למעלה`:'דשדוש ארוך יותר מוביל לרוב לתנועה גדולה יותר']],
@@ -294,7 +294,7 @@ function probs(){
   [`מצבים דומים בעבר (${br.n} פעמים)`,br.h20.pup,br.h60.pup,br.rule,C.ac],
   ...(an?[[`גרפים שנראו אותו דבר (${an.items.length})`,an.up20,an.up60,'',C.fib]]:[]),
   [`סתם יום רגיל מאז ${(D.bars[200]||D.bars[0])[0].slice(0,4)}`,ba.h20.pup,ba.h60.pup,'',C.mu]];
- $('meth').innerHTML=`<div class="mr mhead"><span>דרך החישוב</span><span>3 חודשים</span><b>חודש</b><b>3 ח׳</b></div>`+rows.map(([n,a,b,t,c],i)=>`<div class="mr" style="--i:${i}"><span title="${esc(t)}">${esc(n)}</span><div class="b"><s style="width:${b}%;background:${c}"></s><i></i></div><b data-n="${(+a).toFixed(0)}">${(+a).toFixed(0)}%</b><b style="color:${c}" data-n="${(+b).toFixed(0)}">${(+b).toFixed(0)}%</b></div>`).join('')+
+ const mv=(l,v,c)=>{v=Math.round(+v);return `<div class="mv"><span>${l}</span><div class="b"><s style="width:${v}%;background:${c}"></s><i></i></div><b class="${v>=55?'pos':v<=45?'neg':''}">${v}%</b></div>`};$('meth').innerHTML=rows.map(([n,a,b,t,c],i)=>`<div class="mr2" style="--i:${i};--c:${c}"><div class="mn" title="${esc(t)}">${esc(n)}</div>${mv('אחרי חודש',a,c)}${mv('אחרי 3 חודשים',b,c)}</div>`).join('')+
   `<p class="note">"מצבים דומים" = פעמים שהמניה הייתה במצב כמו היום: ${esc(br.rule)}. במקרה האמצעי היא עלתה <span class="num">${br.h60.med>0?'+':''}${br.h60.med}%</span> אחרי 3 חודשים. רק ${br.n} מקרים, אז זה רמז ולא הוכחה. הקו המקווקו באמצע = 50%, כמו הטלת מטבע. הסימולציה מנטרלת את המגמה בכוונה, לכן היא תמיד קרובה ל-50%.</p>`;
  const cl=D.bars.at(-1)[4],lv=m.touch.slice().sort((a,b)=>b.p-a.p),names=Object.fromEntries(LV.levels.map(l=>[l.p,l.name]));
  let done=false;$('touch').innerHTML=`<div class="tr mhead"><span>מחיר</span><span>תוך חודש</span><span>תוך 3 חודשים</span><span>${QTY?'הרווח שלך':'שינוי מהמחיר'}</span></div>`+lv.map(t=>{let pre='';if(!done&&t.p<cl){done=true;pre=`<div class="tr now"><span class="p">${f2(cl)}</span><span>מחיר נוכחי</span><span></span><span></span></div>`}
