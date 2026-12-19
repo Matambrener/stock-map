@@ -1,18 +1,18 @@
 // Service worker for מפת מבנים למניות.
 // build_pwa.py fills in VERSION (a hash of the files) and SHELL, so every new
 // build gets a fresh cache and old caches are deleted on activate.
-const VERSION = '3327b49706';
+const VERSION = '4ca1565f63';
 const SHELL_CACHE = 'shell-' + VERSION;
 const RUNTIME_CACHE = 'runtime-v1';
 const SHELL = [
  "./",
  "./index.html",
  "./manifest.json",
- "./css/app.css",
- "./js/engine.js",
- "./js/app.js",
- "./data/logos.js",
- "./data/snapshot.js",
+ "./css/app.css?v=d75d6f66",
+ "./js/engine.js?v=d75d6f66",
+ "./js/app.js?v=d75d6f66",
+ "./data/logos.js?v=d75d6f66",
+ "./data/snapshot.js?v=d75d6f66",
  "./icons/icon.svg",
  "./icons/icon-192.png",
  "./icons/icon-512.png",
@@ -58,10 +58,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Own static files: cache first (the cache name changes with every build).
+  // Own static files: cache first. CSS/JS/data carry ?v=<hash>, so a new build asks for new URLs.
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req))
+      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+        if (res.ok) caches.open(SHELL_CACHE).then((c) => c.put(req, res.clone()));
+        return res;
+      }))
     );
     return;
   }

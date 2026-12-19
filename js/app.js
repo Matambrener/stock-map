@@ -1,3 +1,4 @@
+const API="https://stock-map-proxy.matambrener.workers.dev";
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -512,6 +513,7 @@ async function yahoo(sym){
  if(LOCAL){const r=await fetch('/api/chart?s='+encodeURIComponent(sym),{cache:'no-store'}).catch(()=>({ok:false,status:404}));if(r.ok)return {...Engine.fromYahoo(await r.json()),src:'live'};if(r.status!==404)throw new Error(r.status===400?'Yahoo לא מכיר את הטיקר הזה':'השרת המקומי החזיר שגיאה '+r.status)}
  if(DK&&DK.childProcess){const url=`https://query1.finance.yahoo.com/v8/finance/chart/${sym}?range=5y&interval=1d&includePrePost=false`;
   const o=await DK.childProcess.exec(`curl.exe -s -m 25 -A "Mozilla/5.0" "${url}"`,{timeout:30000});if(o.code)throw new Error('ההורדה נכשלה (curl '+o.code+')');return {...Engine.fromYahoo(JSON.parse(o.stdout)),src:'live'}}
+ if(API){const r=await fetch(API+'/chart?s='+encodeURIComponent(sym)).catch(()=>null);if(r&&r.ok)return {...Engine.fromYahoo(await r.json()),src:'live'};if(r&&r.status===404&&!SNAP[sym])throw new Error('Yahoo לא מכיר את הטיקר הזה')}
  if(SNAP[sym])return {sym,name:SNAP[sym].n,bars:unpack(sym),src:'snap'};
  const e=new Error('NOLIVE');throw e}
 async function aux(sym,fresh){if(AUX[sym]&&!fresh)return AUX[sym];try{AUX[sym]=await yahoo(sym)}catch(e){AUX[sym]=SNAP[sym]?{bars:unpack(sym)}:{bars:[]}}return AUX[sym]}
@@ -539,7 +541,7 @@ async function load(raw,fresh){
 function render(){errs.length=0;run('גודל פוזיציה',sizer);run('כותרת',header);run('סיכום',sides);run('הסתברויות',()=>{probs();probsAnim();score()});run('ניתוחים',extra);run('הסברים',explain);
  if(window.LightweightCharts)run('גרף',build);$('status').textContent=errs.length?'חלק מהעמוד לא נטען: '+errs.join(' · '):(TOUCH?'גרירה לצדדים: הזזה · צביטה: זום · ⤢ מסך מלא נוח יותר בטלפון.':'גלגלת או צביטה: זום · גרירה: הזזה · כל הסימונים מחושבים אוטומטית מהנתונים.')}
 function dkBox(){const box=$('dkBox');
- if(LOCAL){box.innerHTML='';return}
+ if(LOCAL||API){box.innerHTML='';return}
  if(DK&&DK.childProcess){box.innerHTML='';return}
  const msg='<details class="gl"><summary>למה רק מניות מהרשימה?</summary><p>האפליקציה רצה בלי שרת, אז היא משתמשת בעותק שמור של המניות ברשימה. הנתונים מתעדכנים כשבונים מחדש ומעלים גרסה חדשה.</p></details>';
  if(DK&&DK.install){DK.install.state().then(st=>{if(st==='available'||st==='installed'&&DK.install.open){box.innerHTML=`<button type="button" id="dkBtn">${st==='installed'?'פתח את האפליקציה':'התקן כאפליקציה (נתונים חיים)'}</button>`+msg;
