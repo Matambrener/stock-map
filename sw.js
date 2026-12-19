@@ -1,18 +1,18 @@
 // Service worker for מפת מבנים למניות.
 // build_pwa.py fills in VERSION (a hash of the files) and SHELL, so every new
 // build gets a fresh cache and old caches are deleted on activate.
-const VERSION = '4ca1565f63';
+const VERSION = '706aebf374';
 const SHELL_CACHE = 'shell-' + VERSION;
 const RUNTIME_CACHE = 'runtime-v1';
 const SHELL = [
  "./",
  "./index.html",
  "./manifest.json",
- "./css/app.css?v=d75d6f66",
- "./js/engine.js?v=d75d6f66",
- "./js/app.js?v=d75d6f66",
- "./data/logos.js?v=d75d6f66",
- "./data/snapshot.js?v=d75d6f66",
+ "./css/app.css?v=5cbcadc1",
+ "./js/engine.js?v=5cbcadc1",
+ "./js/app.js?v=5cbcadc1",
+ "./data/logos.js?v=5cbcadc1",
+ "./data/snapshot.js?v=5cbcadc1",
  "./icons/icon.svg",
  "./icons/icon-192.png",
  "./icons/icon-512.png",
@@ -65,6 +65,19 @@ self.addEventListener('fetch', (event) => {
         if (res.ok) caches.open(SHELL_CACHE).then((c) => c.put(req, res.clone()));
         return res;
       }))
+    );
+    return;
+  }
+
+  // Logos from the Worker: cache first, they rarely change.
+  if (url.hostname.endsWith('.workers.dev') && url.pathname === '/logo') {
+    event.respondWith(
+      caches.open(RUNTIME_CACHE).then((cache) =>
+        cache.match(req).then((hit) => hit || fetch(req).then((res) => {
+          if (res.ok) cache.put(req, res.clone());
+          return res;
+        }))
+      )
     );
     return;
   }
