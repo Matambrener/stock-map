@@ -214,7 +214,7 @@ function sides(){
  const B=D.bars,cl=B[B.length-1][4],prev=B[B.length-2][4],lo52=Math.min(...B.slice(-252).map(b=>b[3])),hi52=Math.max(...B.slice(-252).map(b=>b[2]));
  const pl=(cl-ENTRY)*QTY;
  const K=[[f2(cl),`סגירה ${fd(LV.date).slice(0,5)} · <span class="${cl>=prev?'pos':'neg'}">${cl>=prev?'+':''}${((cl/prev-1)*100).toFixed(2)}%</span>`],
-  QTY?[(pl>=0?'+$':'−$')+Math.abs(pl).toFixed(2),`הפוזיציה שלך · ${QTY} × ${f2(ENTRY)}`]:[String(SZ.shares||0),'מניות לפי כלל ה-1%'],
+  QTY?[(pl>=0?'+$':'−$')+Math.abs(pl).toFixed(2),`הפוזיציה שלך · ${QTY} × ${f2(ENTRY)}`]:[String(SZ.shares||0),`מניות לפי כלל ה-1% · תיק $${Math.round(SZ.acct||0).toLocaleString('en')}`],
   ['+'+((cl/lo52-1)*100).toFixed(1)+'%',`מהשפל השנתי ${f2(lo52)}`],['−'+((1-cl/hi52)*100).toFixed(1)+'%',`מהשיא השנתי ${f2(hi52)}`],
   [f2(LV.up),'טריגר פריצה · '+(((LV.up/cl)-1)*100).toFixed(1)+'% מעל'],[f2(D.atr),'ATR יומי · סטופ ATR '+f2(SZ.stop||0)]];
  $('kpis').innerHTML=K.map(([b,s])=>{const m=String(b).match(/^([^\d]*)([\d.]+)(.*)$/);return `<div class="kpi"><b${m?` data-n="${m[2]}" data-p="${esc(m[1])}" data-s="${esc(m[3])}"`:''}>${esc(b)}</b><span>${s}</span></div>`}).join('');
@@ -268,12 +268,12 @@ function score(){
  const rsi=al?100-100/(1+ag/al):100,mom=Math.round(Math.max(0,Math.min(25,rsi<=70?(rsi-30)/40*25:25-(rsi-70)*1.2)));
  let uv=0,tv=0;B.slice(-20).forEach((b,i,a)=>{const pc=i?a[i-1][4]:B[B.length-21][4];tv+=b[5]||0;if(b[4]>=pc)uv+=b[5]||0});
  const vr=tv?uv/tv:.5,vol=Math.round(Math.max(0,Math.min(25,(vr-.3)/.4*25)));
- const pu=S.mc.first.up,odd=Math.round(Math.max(0,Math.min(25,(pu-30)/40*25)));
+ const hb=S.base_rate.h60,hn=hb.n||0,ha=S.base_all.h60.pup,hw=hn/(hn+30),hp=hn?hw*hb.pup+(1-hw)*ha:ha,odd=Math.round(Math.max(0,Math.min(25,12.5+(hp-ha)/20*12.5)));
  const tot=trend+mom+vol+odd,lvl=tot>=65?['חזקה','#30d158']:tot>=45?['ניטרלית','#ff9f0a']:['חלשה','#ff453a'];
  const F=[['מגמה',trend,'#30d158',cl>s200?(s50>s200?'מעל כל הממוצעים':'מעל ממוצע 200'):cl>s50?'מעל ממוצע 50 בלבד':'מתחת לממוצעים'],
   ['מומנטום',mom,'#64d2ff',`RSI ${rsi.toFixed(0)}${rsi>70?' · חם מדי':rsi<35?' · חלש':''}`],
   ['נפח',vol,'#bf5af2',`${(vr*100).toFixed(0)}% מהנפח בימי עלייה`],
-  ['סיכוי',odd,'#ff9f0a',`${pu.toFixed(0)}% לעלות לתקרה קודם`]];
+  ['עבר דומה',odd,'#ff9f0a',hn?`${hb.pup.toFixed(0)}% עלו תוך 3 ח׳ · רגיל ${ha.toFixed(0)}% · ${hn} מקרים`:'אין מספיק מקרים דומים']];
  $('scN').textContent=tot;$('scN').style.color=lvl[1];$('score').style.setProperty('--sc',lvl[1]);$('scL').textContent=`${LV.sym} ${lvl[0]} עכשיו`;
  $('scR').setAttribute('aria-label',`ציון ${tot} מתוך 100. `+F.map(f=>`${f[0]} ${f[1]} מתוך 25`).join(', '));
  const R=[46,36,26,16],W=8.5;
@@ -285,19 +285,19 @@ function probs(){
  const m=S.mc,br=S.base_rate,ba=S.base_all,an=S.analogs;
  $('probT').textContent=`הסיכויים של ${LV.sym}`;
  $('q1').textContent=`מה יקרה קודם: המניה תעלה ל-${f2(LV.up)} או תרד ל-${f2(LV.dn)}?`;$('q2').textContent=`בשלושת החודשים הקרובים: תגיע ל-${f2(LV.tgt)} או תרד ל-${f2(LV.low)}?`;
- $('probL').textContent=`${m.n.toLocaleString('en')} עתידים אפשריים, מתנודות אמיתיות של השנה. הערכה, לא נבואה.`;
- {const pu=m.first.up,R=44,Cc=2*Math.PI*R,col=pu>=55?'#30d158':pu<=45?'#ff453a':'#ff9f0a';$('ring').innerHTML=`<svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="${R}" fill="none" stroke="rgba(118,118,128,.24)" stroke-width="12"/><circle class="rg" cx="55" cy="55" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${Cc}" stroke-dashoffset="${Cc*(1-pu/100)}" transform="rotate(-90 55 55)"/><text x="55" y="61" text-anchor="middle" fill="#f5f5f7" font-size="24" font-weight="700" font-family="-apple-system,system-ui,sans-serif">${pu.toFixed(0)}%</text></svg><span>למעלה קודם</span>`;
+ $('probL').textContent=`${m.n.toLocaleString('en')} עתידים אפשריים, מתנודות אמיתיות של השנה. הסימולציה בודקת רק מרחק ותנודתיות, לא אם המניה חזקה. הערכה, לא נבואה.`;
+ {const pu=m.first.up,R=44,Cc=2*Math.PI*R,col=pu>=55?'#30d158':pu<=45?'#ff453a':'#ff9f0a';$('ring').innerHTML=`<svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="${R}" fill="none" stroke="rgba(118,118,128,.24)" stroke-width="12"/><circle class="rg" cx="55" cy="55" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${Cc}" stroke-dashoffset="${Cc*(1-pu/100)}" transform="rotate(-90 55 55)"/><text x="55" y="61" text-anchor="middle" fill="#f5f5f7" font-size="24" font-weight="700" font-family="-apple-system,system-ui,sans-serif">${pu.toFixed(0)}%</text></svg><span>ל-${f2(LV.up)} קודם</span>`;
   const rg=$('ring').querySelector('.rg');if(!RM)rg.animate([{strokeDashoffset:Cc},{strokeDashoffset:Cc*(1-pu/100)}],{duration:1200,easing:'cubic-bezier(.2,.8,.2,1)'})}
  pb('pb1','pl1',[[`עולה ל-${f2(LV.up)} קודם`,m.first.up,C.up],...(m.first.none>=.5?[['לא מגיעה לאף אחד',m.first.none,'#636366']]:[]),[`יורדת ל-${f2(LV.dn)} קודם`,m.first.down,C.dn]]);
  pb('pb2','pl2',[[`מגיעה ל-${f2(LV.tgt)} קודם`,m.first2.up,C.up],['לא מגיעה לאף אחד',m.first2.none,'#636366'],[`יורדת ל-${f2(LV.low)} קודם`,m.first2.down,C.dn]]);
  const rows=[['סימולציה במחשב',m.pup[20],m.pup[60],'',C.mine],
-  [`מצבים דומים בעבר (${br.h20.n} פעמים)`,br.h20.pup,br.h60.pup,br.rule,C.ac],
+  [`מצבים דומים בעבר (${br.n} פעמים)`,br.h20.pup,br.h60.pup,br.rule,C.ac],
   ...(an?[[`גרפים שנראו אותו דבר (${an.items.length})`,an.up20,an.up60,'',C.fib]]:[]),
-  ['סתם יום רגיל מאז 2022',ba.h20.pup,ba.h60.pup,'',C.mu]];
+  [`סתם יום רגיל מאז ${(D.bars[200]||D.bars[0])[0].slice(0,4)}`,ba.h20.pup,ba.h60.pup,'',C.mu]];
  $('meth').innerHTML=`<div class="mr mhead"><span>דרך החישוב</span><span>3 חודשים</span><b>חודש</b><b>3 ח׳</b></div>`+rows.map(([n,a,b,t,c],i)=>`<div class="mr" style="--i:${i}"><span title="${esc(t)}">${esc(n)}</span><div class="b"><s style="width:${b}%;background:${c}"></s><i></i></div><b data-n="${(+a).toFixed(0)}">${(+a).toFixed(0)}%</b><b style="color:${c}" data-n="${(+b).toFixed(0)}">${(+b).toFixed(0)}%</b></div>`).join('')+
-  `<p class="note">"מצבים דומים" = פעמים שהמניה הייתה במצב כמו היום: ${esc(br.rule)}. במקרה האמצעי היא עלתה <span class="num">${br.h60.med>0?'+':''}${br.h60.med}%</span> אחרי 3 חודשים. רק ${br.n} מקרים, אז זה רמז ולא הוכחה. הקו המקווקו באמצע = 50%, כמו הטלת מטבע.</p>`;
+  `<p class="note">"מצבים דומים" = פעמים שהמניה הייתה במצב כמו היום: ${esc(br.rule)}. במקרה האמצעי היא עלתה <span class="num">${br.h60.med>0?'+':''}${br.h60.med}%</span> אחרי 3 חודשים. רק ${br.n} מקרים, אז זה רמז ולא הוכחה. הקו המקווקו באמצע = 50%, כמו הטלת מטבע. הסימולציה מנטרלת את המגמה בכוונה, לכן היא תמיד קרובה ל-50%.</p>`;
  const cl=D.bars.at(-1)[4],lv=m.touch.slice().sort((a,b)=>b.p-a.p),names=Object.fromEntries(LV.levels.map(l=>[l.p,l.name]));
- let done=false;$('touch').innerHTML=`<div class="tr mhead"><span>מחיר</span><span>תוך חודש</span><span>תוך 3 חודשים</span><span>הרווח שלך</span></div>`+lv.map(t=>{let pre='';if(!done&&t.p<cl){done=true;pre=`<div class="tr now"><span class="p">${f2(cl)}</span><span>מחיר נוכחי</span><span></span><span></span></div>`}
+ let done=false;$('touch').innerHTML=`<div class="tr mhead"><span>מחיר</span><span>תוך חודש</span><span>תוך 3 חודשים</span><span>${QTY?'הרווח שלך':'שינוי מהמחיר'}</span></div>`+lv.map(t=>{let pre='';if(!done&&t.p<cl){done=true;pre=`<div class="tr now"><span class="p">${f2(cl)}</span><span>מחיר נוכחי</span><span></span><span></span></div>`}
   const c=t.p>cl?C.up:C.dn;return pre+`<div class="tr" style="--i:${lv.indexOf(t)}"><span class="p" title="${esc(names[t.p]||'')}">${f2(t.p)}<small style="display:block;color:var(--mu);font-size:12px;font-family:Heebo,sans-serif">${esc(names[t.p]||'')}</small></span><div class="b"><s style="width:${t.t20}%;background:${c}"></s><em data-n="${t.t20}">${t.t20}%</em></div><div class="b"><s style="width:${t.t60}%;background:${c}"></s><em data-n="${t.t60}">${t.t60}%</em></div><span class="num ${t.p>=ENTRY?'pos':'neg'}" style="text-align:left">${plTxt(t.p)}</span></div>`}).join('');
 }
 function probsAnim(){growIn($('meth'),'.b s');growIn($('touch'),'.b s','X',25)}

@@ -147,9 +147,11 @@
       } else i++;
     }
     // support inside the base: later bottom of double bottom, else latest 3-bar pivot low in base, else base low
-    let hl = dbl ? dbl.b.p : null;
-    if (!hl) { const pl3 = pivots(3).filter((p) => p.k === "L" && p.i >= bi && p.i < n - 1); hl = pl3.length ? pl3[pl3.length - 1].p : lb; }
-    if (hl >= last * 0.995) hl = lb;
+    let hl = dbl ? dbl.b.p : null, hlI = dbl ? dbl.b.i : -1;
+    if (!hl) { const pl3 = pivots(3).filter((p) => p.k === "L" && p.i >= bi && p.i < n - 1); if (pl3.length) { hl = pl3[pl3.length - 1].p; hlI = pl3[pl3.length - 1].i; } else hl = lb; }
+    // a lower low after that support means it is no longer a higher low: fall back to the range low
+    let lbI = bi; for (let k = bi; k < n; k++) if (L[k] <= L[lbI]) lbI = k;
+    if (hl >= last * 0.995 || (hlI >= 0 && lbI > hlI)) hl = lb;
     const cut = n - 520 >= 0 ? T[n - 520] : T[0];
     return { bars: B, atr: r2(atr), major, minor: minor.filter((p) => p.i >= n - 520), events: events.filter((e) => e.t >= cut), zones, tl_main, tl_outer, tl_up, fib_down, fib_up, vp, gaps, base, mm, dbl, ranges, hl: r2(hl), top };
   }
@@ -243,7 +245,7 @@
     const rel = { btc60: corrBeta(A, Bt, dates, 60), btc250: corrBeta(A, Bt, dates, 250), qqq60: corrBeta(A, Qq, dates, 60), qqq250: corrBeta(A, Qq, dates, 250), roll, btc_last: btcB && btcB.length ? Math.round(btcB[btcB.length - 1][4]) : 0 };
     // seasonality
     const months = new Map(); for (let i = 1; i < n; i++) { const m = dates[i].slice(0, 7); if (!months.has(m)) months.set(m, [C[i - 1], C[i]]); else months.get(m)[1] = C[i]; }
-    const by = new Map(); for (const [m, [a, b]] of months) { const k = +m.slice(5); if (!by.has(k)) by.set(k, []); by.get(k).push(b / a - 1); }
+    const by = new Map(), curM = dates[n - 1].slice(0, 7); for (const [m, [a, b]] of months) { if (m === curM) continue; const k = +m.slice(5); if (!by.has(k)) by.set(k, []); by.get(k).push(b / a - 1); }
     const season = [...by.keys()].sort((a, b) => a - b).map((k) => { const v = by.get(k); return { m: k, n: v.length, avg: Math.round(mean(v) * 1000) / 10, pup: Math.round((v.filter((x) => x > 0).length / v.length) * 100) }; });
     // candle patterns, last 30 bars
     const pats = [];
