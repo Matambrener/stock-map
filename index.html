@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" id="cssL" href="./css/app.css?v=066652c8" media="not all and (prefers-color-scheme: dark)">
-<link rel="stylesheet" id="cssD" href="./css/app-dark.css?v=066652c8" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" id="cssL" href="./css/app.css?v=46760fe3" media="not all and (prefers-color-scheme: dark)">
+<link rel="stylesheet" id="cssD" href="./css/app-dark.css?v=46760fe3" media="(prefers-color-scheme: dark)">
 <script>
 (function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
 if(t!=='light'&&t!=='dark')return;var d=t==='dark',g=function(i){return document.getElementById(i)};
@@ -196,7 +196,7 @@ var c=document.querySelector('meta[name=color-scheme]');if(c)c.content='only '+t
  <div class="wrap grid2">
   <div>
    <h2>הסיפור של הגרף, צעד אחר צעד</h2>
-   <p class="lede">לחיצה על שלב מראה אותו בגרף.</p>
+   <p class="lede">לחיצה על שלב מראה אותו בגרף. בפס שלמטה אפשר לעבור לשלב הבא או לחזור לכאן.</p>
    <ol class="steps" id="steps"></ol>
   </div>
   <div>
@@ -225,13 +225,14 @@ var c=document.querySelector('meta[name=color-scheme]');if(c)c.content='only '+t
   <div class="fold" id="libGrid"></div>
  </div>
 </div>
-<script src="./data/logos.js?v=066652c8"></script>
-<script src="./data/snapshot.js?v=066652c8"></script>
-<script src="./js/engine.js?v=066652c8"></script>
+<div class="stbar" id="stBar" role="region" aria-label="הסיפור של הגרף" hidden><button type="button" id="stPrev" aria-label="השלב הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="stBack"><small id="stN"></small><b id="stTitle"></b><span>↓ חזרה לרשימת השלבים</span></button><button type="button" id="stNext" aria-label="השלב הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="stClose" aria-label="סגירת הפס">✕</button></div>
+<script src="./data/logos.js?v=46760fe3"></script>
+<script src="./data/snapshot.js?v=46760fe3"></script>
+<script src="./js/engine.js?v=46760fe3"></script>
 <script>
 (function(){var m=matchMedia('(prefers-color-scheme: dark)'),s=document.createElement('script');
 var t;try{t=localStorage.getItem('theme')}catch(e){}var dark=t==='dark'||(t!=='light'&&m.matches);
-s.src='./js/app'+(dark?'-dark':'')+'.js?v=066652c8';s.async=false;document.body.appendChild(s);
+s.src='./js/app'+(dark?'-dark':'')+'.js?v=46760fe3';s.async=false;document.body.appendChild(s);
 var r=function(){var u;try{u=localStorage.getItem('theme')}catch(e){}if(u!=='light'&&u!=='dark')location.reload()};m.addEventListener?m.addEventListener('change',r):m.addListener(r)})();
 </script>
 </body>

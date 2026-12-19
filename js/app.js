@@ -470,7 +470,19 @@ function bind(){
  LAY.forEach(([k])=>$('ly-'+k).addEventListener('click',e=>{on[k]=!on[k];e.currentTarget.setAttribute('aria-pressed',on[k]);if(k==='ma')showMA();if(['struct','bos','mine'].includes(k))setMarkers();if(k==='cone'&&on.cone)playCone();req()}));
  RANGES.forEach(([k])=>$('r-'+k).addEventListener('click',()=>setRange(k)));
  ['D','W'].forEach(k=>$('tf'+k).addEventListener('click',()=>{if(tf===k)return;tf=k;$('tfD').setAttribute('aria-pressed',k==='D');$('tfW').setAttribute('aria-pressed',k==='W');build()}));
- $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.steps button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true');if(tf!=='D'){tf='D';$('tfD').setAttribute('aria-pressed',true);$('tfW').setAttribute('aria-pressed',false);build()}zoomTo(b.dataset.a,b.dataset.b)});
+ {const bar=$('stBar'),list=$('steps');let cur=-1,lastGo=0;
+  const btns=()=>[...list.querySelectorAll('button')];
+  const go=i=>{const B=btns(),b=B[i];if(!b)return;cur=i;lastGo=Date.now();B.forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true');
+   if(tf!=='D'){tf='D';$('tfD').setAttribute('aria-pressed',true);$('tfW').setAttribute('aria-pressed',false);build()}zoomTo(b.dataset.a,b.dataset.b);
+   $('stN').textContent=`שלב ${i+1} מתוך ${B.length} · ${b.querySelector('.d').textContent}`;$('stTitle').textContent=b.querySelector('h3').textContent;
+   $('stPrev').disabled=i===0;$('stNext').disabled=i===B.length-1;bar.hidden=false};
+  list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(btns().indexOf(b))});
+  $('stPrev').addEventListener('click',()=>go(cur-1));$('stNext').addEventListener('click',()=>go(cur+1));
+  $('stBack').addEventListener('click',()=>{const b=btns()[cur];bar.hidden=true;if(b){b.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});b.focus({preventScroll:true})}});
+  $('stClose').addEventListener('click',()=>{bar.hidden=true});
+  new IntersectionObserver(es=>{if(es[0].isIntersecting&&!bar.hidden&&Date.now()-lastGo>1200)bar.hidden=true},{threshold:.3}).observe(list);
+  new MutationObserver(()=>{bar.hidden=true;cur=-1}).observe(list,{childList:true});
+ }
 }
 
 function lib(){if(window.LightweightCharts)return Promise.resolve();const src=['https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js','https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js'];
