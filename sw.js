@@ -1,20 +1,20 @@
 // Service worker for מפת מבנים למניות.
 // build_pwa.py fills in VERSION (a hash of the files) and SHELL, so every new
 // build gets a fresh cache and old caches are deleted on activate.
-const VERSION = 'acdfe74c5a';
+const VERSION = 'e085d58d01';
 const SHELL_CACHE = 'shell-' + VERSION;
 const RUNTIME_CACHE = 'runtime-v1';
 const SHELL = [
  "./",
  "./index.html",
  "./manifest.json",
- "./css/app.css?v=523d6d8f",
- "./css/app-dark.css?v=523d6d8f",
- "./js/engine.js?v=523d6d8f",
- "./js/app.js?v=523d6d8f",
- "./js/app-dark.js?v=523d6d8f",
- "./data/logos.js?v=523d6d8f",
- "./data/snapshot.js?v=523d6d8f",
+ "./css/app.css?v=f8a45ad1",
+ "./css/app-dark.css?v=f8a45ad1",
+ "./js/engine.js?v=f8a45ad1",
+ "./js/app.js?v=f8a45ad1",
+ "./js/app-dark.js?v=f8a45ad1",
+ "./data/logos.js?v=f8a45ad1",
+ "./data/snapshot.js?v=f8a45ad1",
  "./icons/icon.svg",
  "./icons/icon-192.png",
  "./icons/icon-512.png",

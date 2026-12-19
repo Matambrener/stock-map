@@ -612,6 +612,11 @@ $('shareBtn').addEventListener('click',async()=>{if(!LV||!LV.sym)return;const b=
  else dkBox()}catch(e){console.error(e)}})();
 }
 
+{const b=document.getElementById('themeBtn'),L={auto:'מראה: אוטומטי (לפי הטלפון)',light:'מראה: בהיר',dark:'מראה: כהה'};
+ const cur=()=>{try{return localStorage.getItem('theme')||'auto'}catch(e){return 'auto'}};
+ const show=()=>{const t=cur();b.dataset.t=t;b.setAttribute('aria-label',L[t]);b.title=L[t]};show();
+ b.addEventListener('click',()=>{const n={auto:'light',light:'dark',dark:'auto'}[cur()];try{localStorage.setItem('theme',n)}catch(e){}
+  show();const sn=document.getElementById('tkSrc');if(sn)sn.textContent=L[n];setTimeout(()=>location.reload(),350)})}
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('SW',e))});
 }
