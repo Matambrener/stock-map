@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מפת מבנים למניות</title>
+<meta name="description" content="מפת מבנים טכנית למניות: מבנה שוק, אזורי תמיכה והתנגדות, הסתברויות וגודל פוזיציה.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="מפת מניות">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Heebo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+<header class="band" style="padding-bottom:6px">
+ <div class="wrap">
+  <form class="tk" id="tkForm" autocomplete="off" role="search">
+   <label class="srch"><svg class="mg" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.2 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="tkIn" list="tkList" aria-label="טיקר של מניה" placeholder="חיפוש מניה" value="HOOD" maxlength="15" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label>
+   <button type="submit" id="tkGo">נתח</button>
+   <button type="button" id="libBtn" aria-label="ספריית מניות" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2.2"/><rect x="11" y="2" width="7" height="7" rx="2.2"/><rect x="2" y="11" width="7" height="7" rx="2.2"/><rect x="11" y="11" width="7" height="7" rx="2.2"/></svg></button>
+   <button type="button" id="tkRef" aria-label="רענן נתונים">↻<span class="lbl"> נתונים עדכניים</span></button>
+   <p class="note" id="tkSrc">טוען…</p>
+  </form>
+  <div class="tkc" id="tkChips" aria-label="מניות אחרונות"></div>
+  <datalist id="tkList"></datalist>
+  <div id="dkBox"></div>
+  <div class="hero" aria-live="polite"><span id="hLogo" class="hlogo tilt" aria-hidden="true"></span><div class="hsym"><b id="hSym"></b><span id="hName"></span></div><div class="hpx"><span id="hPx" class="num"></span><span id="hCh" class="pill num"></span></div></div>
+  <section class="score" id="score" aria-label="המניה בשנייה"><div class="scR" id="scR" role="img"></div><div class="scT"><p class="scH"><span class="scNum" dir="ltr"><b id="scN">—</b><small>/100</small></span><span id="scL"></span></p><ul class="scList" id="scList"></ul></div></section>
+<h1 id="hTitle">טוען…</h1>
+  <p class="lede" id="hLede" hidden></p>
+  <div class="rv" id="hViz" dir="ltr" role="img"></div>
+  <div class="stx" id="hChips"></div>
+  <div class="simple" id="hSimple"></div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+
+<section class="band" style="padding-top:8px">
+ <div class="wrap">
+  <div class="bar2">
+  <div class="tools">
+   <div class="seg" role="group" aria-label="רזולוציה"><button id="tfD" aria-pressed="true">יומי</button><button id="tfW" aria-pressed="false">שבועי</button></div>
+   <div class="seg" role="group" aria-label="טווח" id="rng"></div>
+   <button type="button" id="fsBtn" aria-pressed="false" aria-label="גרף במסך מלא">⤢<span class="lbl"> מסך מלא</span></button>
+  </div>
+  <div class="seg simpSeg" role="group" aria-label="תצוגת גרף"><button type="button" id="vSimple">פשוט</button><button type="button" id="vFull">מלא</button></div><div class="chips" id="layers" role="group" aria-label="שכבות"></div>
+  </div>
+  <div id="cw" dir="ltr"><div id="chart"></div><canvas id="ov"></canvas><div id="tip"></div></div>
+  <div id="rsi" dir="ltr"></div>
+  <p class="note" id="status">טוען נתונים…</p>
+ </div>
+</section>
+
+<section class="band" id="odds">
+ <div class="wrap">
+  <div class="odh"><div class="ring" id="ring" aria-hidden="true"></div><div><h2 id="probT">מה הסיכוי</h2>
+  <p class="lede" id="probL"></p></div></div>
+  <div class="grid2">
+   <div>
+    <h3 class="q" id="q1"></h3>
+    <div class="pbar" id="pb1"></div><div class="plab" id="pl1"></div>
+    <h3 class="q" id="q2"></h3>
+    <div class="pbar" id="pb2"></div><div class="plab" id="pl2"></div>
+    <h3 class="q">האם המניה תהיה גבוהה יותר בעוד חודש ובעוד 3 חודשים?</h3><p class="note">4 שיטות. כל אחת קצת שונה.</p>
+    <div class="meth" id="meth"></div>
+   </div>
+   <div>
+    <h3 class="q">מה הסיכוי שהמניה תגיע לכל מחיר?</h3>
+    <p class="note">חודש = 20 ימי מסחר · 3 חודשים = 60.</p>
+    <div class="touch" id="touch"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>תרחישים לפוזיציה</h2>
+  <div class="sc" id="sc"></div>
+ </div>
+</section>
+
+<section class="band" id="explain">
+ <div class="wrap">
+  <h2>להבין בקלות: 6 הסברים קצרים</h2>
+  <p class="lede">כל הסבר מתנגן לבד. נקודות = שלבים.</p>
+  <div class="ex" id="exGrid"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 id="anT">פעמים קודמות שהגרף נראה ככה</h2>
+  <p class="lede" id="anL">בפשטות: חיפשנו בעבר של המניה 8 תקופות שבהן הגרף נראה כמו היום, ובדקנו מה קרה בשלושת החודשים שאחריהן. הקו הלבן הוא היום. הקווים הירוקים והאדומים הם מה שקרה אז. הקו הצהוב הוא "המקרה האמצעי".</p>
+  <svg class="sv" id="anSvg" height="320"></svg>
+  <ul class="pl2" id="anList"></ul>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap three">
+  <div>
+   <h2 id="btcH">ביטקוין והמניה</h2>
+   <div class="beta" id="btcL"></div>
+   <svg class="sv" id="btcSvg" height="150"></svg>
+   <p class="note">הקשר לאורך זמן: 0 = אין, 1 = זזות ביחד.</p>
+  </div>
+  <div>
+   <h2>איך המניה מתנהגת בכל חודש</h2>
+   <p class="lede" id="seaL"></p>
+   <div class="mon" id="mon"></div>
+   <p class="note">רק 5–6 שנים לכל חודש. רמז, לא כלל.</p>
+  </div>
+  <div>
+   <h2>סימנים בנרות האחרונים</h2>
+   <p class="lede"><span class="dot up"></span>עלייה <span class="dot dn"></span>ירידה <span class="dot mu"></span>התלבטות</p>
+   <ul class="pl2" id="pats"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="risk">
+ <div class="wrap">
+  <h2 id="rkT">כמה מניות לקנות ואיפה לשים סטופ: כלל ה-1% וה-ATR</h2>
+  <p class="lede">מסכנים עד 1% מהתיק. הסטופ במרחק ATR. מזה יוצא כמה מניות.</p>
+  <div class="frm" id="rkF">
+   <div><b>1. כמה מותר להפסיד</b><code>תיק × 1%</code><span id="rkF1"></span></div>
+   <div><b>2. כמה רחוק הסטופ</b><code>ATR × מכפיל</code><span id="rkF2"></span></div>
+   <div><b>3. איפה הסטופ</b><code>קנייה − מרחק</code><span id="rkF3"></span></div>
+   <div><b>4. כמה מניות</b><code>הפסד מותר ÷ מרחק</code><span id="rkF4"></span></div>
+  </div>
+  <div class="calc">
+   <label for="rAcct">שווי התיק ($)<input id="rAcct" type="number" step="100" value="10000" inputmode="decimal"></label>
+   <label for="rPct">סיכון לעסקה (%)<input id="rPct" type="number" step="0.25" value="1" inputmode="decimal"></label>
+   <label for="rMult">מכפיל ATR<select id="rMult"><option value="1.5">1.5 (סטופ צמוד)</option><option value="2" selected>2 (רגיל)</option><option value="2.5">2.5</option><option value="3">3 (סטופ רחוק)</option></select></label>
+   <label for="rEntry">מחיר קנייה<input id="rEntry" type="number" step="0.01" value="" inputmode="decimal"></label>
+   <label for="rQty">כמה מניות יש לי<input id="rQty" type="number" step="1" value="" inputmode="numeric"></label>
+  </div>
+  <div class="grid2">
+   <div class="out" id="rkOut"></div>
+   <div><svg class="sv" id="rkSvg" height="230" role="img" aria-label="מחיר קנייה, סטופ ומרחק ATR"></svg></div>
+  </div>
+  <div id="rkMine"></div>
+  <details class="gl"><summary>איך הנוסחה עובדת, ומה צריך לדעת עליה</summary>
+   <dl>
+    <dt>ATR</dt><dd>Average True Range: כמה המניה זזה ביום ממוצע, ב-14 הימים האחרונים. מניה "קופצנית" מקבלת ATR גדול.</dd>
+    <dt>מכפיל</dt><dd>קובע רק כמה רחוק הסטופ, לא כמה כסף בסיכון. מכפיל גדול = סטופ רחוק יותר = פחות מניות, וההפסד המקסימלי נשאר אותו סכום. נהוג 1.5 עד 3.</dd>
+    <dt>עיגול</dt><dd>תמיד מעגלים את מספר המניות למטה. עיגול למעלה מסכן קצת יותר מ-1%.</dd>
+    <dt>גאפים</dt><dd>אם המניה נפתחת בבוקר הרבה מתחת לסטופ, המכירה תהיה במחיר נמוך יותר וההפסד יכול לעבור את ה-1%.</dd>
+    <dt>מה זה לא</dt><dd>הכלל לא אומר אם לקנות. הוא רק שומר שטעות אחת לא תפגע חזק בתיק.</dd>
+   </dl>
+   <p class="note">מקורות: <a href="https://tradezero.com/en-fi/blog/the-atr-position-sizing-formula-how-to-size-every-trade-around-volatility">TradeZero: ATR position sizing formula</a> · <a href="https://www.mql5.com/en/blogs/post/774444">MQL5: ATR-based position sizing</a> · <a href="https://www.liberatedstocktrader.com/atr-position-size-calculator/">Liberated Stock Trader: ATR position size calculator</a></p>
+  </details>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>מחשבון: כמה אני מסכן וכמה אני יכול להרוויח</h2>
+  <p class="lede">שנה סטופ ויעד, וראה מה הסיכוי וכמה כסף.</p>
+  <div class="calc">
+   <label for="cEntry">כניסה<input id="cEntry" type="number" step="0.01" value="" inputmode="decimal"></label>
+   <label for="cStop">סטופ<input id="cStop" type="number" step="0.01" value="" inputmode="decimal"></label>
+   <label for="cTgt">יעד<input id="cTgt" type="number" step="0.01" value="" inputmode="decimal"></label>
+   <label for="cQty">כמות<input id="cQty" type="number" step="1" value="" inputmode="numeric"></label>
+   <label for="cDays">ימי מסחר (60 ≈ 3 חודשים)<input id="cDays" type="number" step="1" value="60" inputmode="numeric"></label>
+  </div>
+  <div class="out" id="cOut"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>הסיפור של הגרף, צעד אחר צעד</h2>
+   <p class="lede">לחיצה על שלב מראה אותו בגרף.</p>
+   <ol class="steps" id="steps"></ol>
+  </div>
+  <div>
+   <h2>המחירים החשובים</h2>
+   <p class="lede">ככל שהפס ארוך יותר, כך יותר כלים שונים מסמנים את אותו מחיר, והוא חשוב יותר. אדום = מעל המחיר (מקום שהמניה עלולה להיתקע בו). ירוק = מתחת (מקום שהמניה עשויה לעצור בו את הירידה). בצד: כמה תרוויח או תפסיד עם המניות שלך באותו מחיר.</p>
+   <div class="ladder" id="ladder"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 id="histT">מה קרה בפעמים הקודמות שהמניה דשדשה</h2>
+  <p class="lede">כל דשדוש של 35+ ימים, ולאן הוא יצא.</p>
+  <div class="hist" id="hist"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">
+ <p><span id="ftDate"></span> הזיהוי אוטומטי: zigzag של 8% למבנה מינורי ו-18% למבנה מז'ורי, אזורים מקיבוץ פיבוטים בטווח של 3%, ופרופיל ווליום על 260 ימים. ההסתברויות הן הערכות סטטיסטיות מהעבר: מונטה קרלו על תשואות 250 הימים האחרונים בבלוקים של 5 ימים (בלי המגמה), מצבים דומים, ואנלוגים של צורה. הן לא תחזית ולא ייעוץ השקעות. מקור הנתונים: Yahoo Finance.</p>
+</div></footer>
+
+<div id="lib" class="sheet" role="dialog" aria-modal="true" aria-label="ספריית מניות" hidden>
+ <div class="shin">
+  <div class="shtop"><label class="srch"><svg class="mg" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.2 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="libQ" placeholder="ספריית המניות" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-label="חיפוש בספרייה"></label><button type="button" id="libX" aria-label="סגור">✕</button></div>
+  <div class="fold" id="libGrid"></div>
+ </div>
+</div>
+<script src="./data/logos.js"></script>
+<script src="./data/snapshot.js"></script>
+<script src="./js/engine.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
