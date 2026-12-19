@@ -8,6 +8,7 @@
 <meta name="theme-color" id="tcL" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" id="tcD" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" id="cssL" href="./css/app.css?v=fc91d16a" media="not all and (prefers-color-scheme: dark)">
-<link rel="stylesheet" id="cssD" href="./css/app-dark.css?v=fc91d16a" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" id="cssL" href="./css/app.css?v=42da7ca4" media="not all and (prefers-color-scheme: dark)">
+<link rel="stylesheet" id="cssD" href="./css/app-dark.css?v=42da7ca4" media="(prefers-color-scheme: dark)">
 <script>
 (function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
 if(t!=='light'&&t!=='dark')return;var d=t==='dark',g=function(i){return document.getElementById(i)};
@@ -224,13 +225,13 @@ var c=document.querySelector('meta[name=color-scheme]');if(c)c.content='only '+t
   <div class="fold" id="libGrid"></div>
  </div>
 </div>
-<script src="./data/logos.js?v=fc91d16a"></script>
-<script src="./data/snapshot.js?v=fc91d16a"></script>
-<script src="./js/engine.js?v=fc91d16a"></script>
+<script src="./data/logos.js?v=42da7ca4"></script>
+<script src="./data/snapshot.js?v=42da7ca4"></script>
+<script src="./js/engine.js?v=42da7ca4"></script>
 <script>
 (function(){var m=matchMedia('(prefers-color-scheme: dark)'),s=document.createElement('script');
 var t;try{t=localStorage.getItem('theme')}catch(e){}var dark=t==='dark'||(t!=='light'&&m.matches);
-s.src='./js/app'+(dark?'-dark':'')+'.js?v=fc91d16a';s.async=false;document.body.appendChild(s);
+s.src='./js/app'+(dark?'-dark':'')+'.js?v=42da7ca4';s.async=false;document.body.appendChild(s);
 var r=function(){var u;try{u=localStorage.getItem('theme')}catch(e){}if(u!=='light'&&u!=='dark')location.reload()};m.addEventListener?m.addEventListener('change',r):m.addListener(r)})();
 </script>
 </body>
